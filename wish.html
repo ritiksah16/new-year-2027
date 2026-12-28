@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027 🎆</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #34204c, #070611 75%);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 93%;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px 18px;
+    border: 1px solid #d6ad54;
+    border-radius: 25px;
+    background: rgba(10, 8, 24, .91);
+    box-shadow: 0 0 40px #d4a52c44;
+}
+
+h1 {
+    color: #ffdf8b;
+    font-size: clamp(35px, 8vw, 55px);
+    text-shadow: 0 0 20px gold;
+    margin: 20px 0;
+}
+
+h3 {
+    color: #ffdc83;
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.7;
+    color: #eee2c7;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(45deg, #a87519, #ffe6a0);
+    color: #201400;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 22px;
+    margin: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px gold;
+}
+
+input, select, textarea {
+    padding: 13px;
+    width: 90%;
+    max-width: 420px;
+    border: 1px solid #d6ad54;
+    border-radius: 12px;
+    background: #181329;
+    color: white;
+    font-size: 15px;
+    margin: 10px auto;
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    display: block;
+    color: #ffe5a0;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.section {
+    border-top: 1px solid #92713a;
+    margin-top: 30px;
+    padding-top: 25px;
+}
+
+.year {
+    display: inline-block;
+    font-size: clamp(65px, 16vw, 110px);
+    font-weight: bold;
+    color: #ffd66c;
+    text-shadow:
+        2px 2px #a66c0b,
+        4px 4px #805000,
+        6px 6px #503000,
+        0 0 30px gold;
+    animation: rotateYear 5s ease-in-out infinite;
+}
+
+@keyframes rotateYear {
+    0%,100% {
+        transform: rotateY(-15deg) rotateX(5deg);
+    }
+    50% {
+        transform: rotateY(15deg) rotateX(-5deg);
+    }
+}
+
+#countdownScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: radial-gradient(circle, #302044, #080611);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#countNumber {
+    font-size: clamp(100px, 25vw, 180px);
+    color: gold;
+    text-shadow: 0 0 50px orange;
+    animation: zoom 1s ease-in-out;
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(2);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.gift {
+    font-size: 100px;
+    display: inline-block;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.gift:hover {
+    transform: scale(1.15);
+}
+
+.gift.open {
+    animation: giftOpen .7s forwards;
+}
+
+@keyframes giftOpen {
+    50% { transform: rotate(-15deg) scale(1.3); }
+    100% { transform: rotate(10deg) scale(.8); }
+}
+
+#giftMessage {
+    color: #ffdc80;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+#personalResult {
+    color: #ffe4a0;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+#qr {
+    display: inline-block;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    margin: 15px;
+}
+
+.footer {
+    font-size: 12px;
+    color: #a99b7a;
+    margin-top: 25px;
+}
+
+.question {
+    padding: 15px 5px;
+    border-bottom: 1px solid #45351e;
+}
+
+@media(max-width:480px) {
+    .content {
+        padding: 25px 12px;
+    }
+
+    button {
+        padding: 12px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- COUNTDOWN -->
+
+<div id="countdownScreen">
+
+    <h1>✨ GET READY ✨</h1>
+
+    <p>A magical New Year celebration awaits you!</p>
+
+    <div id="countNumber">10</div>
+
+    <button onclick="startCelebration()" id="startButton">
+        Start Celebration 🎆
+    </button>
+
+</div>
+
+
+<div class="content">
+
+    <p>✨ A SPECIAL CELEBRATION FOR YOU ✨</p>
+
+    <h1>HAPPY NEW YEAR</h1>
+
+    <div class="year">2027</div>
+
+    <p>
+        May this New Year bring happiness, success,
+        beautiful memories and endless opportunities.
+    </p>
+
+    <p>🎆 365 Days of Happiness Await You 🎆</p>
+
+
+    <!-- MUSIC -->
+
+    <div class="section">
+
+        <h3>🎵 Celebration Music</h3>
+
+        <p>Enjoy our original electronic celebration melody.</p>
+
+        <button onclick="toggleMusic()" id="musicButton">
+            🔊 Turn Music ON
+        </button>
+
+    </div>
+
+
+    <!-- PERSONAL MESSAGE -->
+
+    <div class="section">
+
+        <h3>💌 A Personal Message For You</h3>
+
+        <p>Enter your name to receive your special wish.</p>
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="Enter your name"
+            maxlength="40"
+        >
+
+        <br>
+
+        <button onclick="personalMessage()">
+            Reveal My Message ✨
+        </button>
+
+        <h3 id="personalResult"></h3>
+
+    </div>
+
+
+    <!-- GIFT -->
+
+    <div class="section">
+
+        <h3>🎁 A Special Surprise For You</h3>
+
+        <p>Click the gift box to open your surprise.</p>
+
+        <div class="gift" id="gift" onclick="openGift()">
+            🎁
+        </div>
+
+        <div id="giftMessage"></div>
+
+    </div>
+
+
+    <!-- FIRST QUESTIONS -->
+
+    <div class="section">
+
+        <h3>✨ Your New Year Wishes</h3>
+
+        <div class="question">
+
+            <label>1. What is your biggest wish for 2027?</label>
+
+            <button onclick="selectWish('Happiness ❤️')">
+                Happiness ❤️
+            </button>
+
+            <button onclick="selectWish('Success 🏆')">
+                Success 🏆
+            </button>
+
+            <button onclick="selectWish('Adventure 🌍')">
+                Adventure 🌍
+            </button>
+
+            <p id="selectedWish">No selection yet.</p>
+
+        </div>
+
+        <div class="question">
+
+            <label>2. How are you feeling about 2027?</label>
+
+            <button onclick="selectMood('Excited 🎉')">
+                Excited 🎉
+            </button>
+
+            <button onclick="selectMood('Hopeful ✨')">
+                Hopeful ✨
+            </button>
+
+            <button onclick="selectMood('Positive 😊')">
+                Positive 😊
+            </button>
+
+            <p id="selectedMood">No selection yet.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TEN QUESTIONS -->
+
+    <div class="section">
+
+        <h3>🎊 LET'S KNOW YOU BETTER!</h3>
+
+        <p>
+            Answer these 10 fun questions and share
+            your answers with me through WhatsApp.
+        </p>
+
+
+        <div class="question">
+
+            <label>1. What are you most excited about in 2027?</label>
+
+            <select id="q1">
+                <option value="">Choose your answer</option>
+                <option>Studies and career 🎓</option>
+                <option>Travelling 🌍</option>
+                <option>Achieving goals 🏆</option>
+                <option>Happiness and memories ❤️</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>2. What do you want to leave behind in 2026?</label>
+
+            <select id="q2">
+                <option value="">Choose your answer</option>
+                <option>Bad memories 😔</option>
+                <option>Wasting time ⏳</option>
+                <option>Fear and hesitation</option>
+                <option>Nothing, everything taught me something</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>3. What's your biggest dream?</label>
+
+            <select id="q3">
+                <option value="">Choose your answer</option>
+                <option>Become successful 💰</option>
+                <option>Travel the world ✈️</option>
+                <option>Make my family proud 🏡</option>
+                <option>Achieve something extraordinary 🌟</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>4. How would you describe 2026?</label>
+
+            <select id="q4">
+                <option value="">Choose your answer</option>
+                <option>Amazing 😊</option>
+                <option>Full of challenges 😅</option>
+                <option>Unforgettable ❤️</option>
+                <option>A year of learning 📖</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>5. What is your New Year resolution?</label>
+
+            <select id="q5">
+                <option value="">Choose your answer</option>
+                <option>Study harder 📚</option>
+                <option>Become more confident 💪</option>
+                <option>Focus on my goals 🎯</option>
+                <option>Become a better person 🌱</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>6. Choose your 2027 vibe.</label>
+
+            <select id="q6">
+                <option value="">Choose your answer</option>
+                <option>Luxury and success 👑</option>
+                <option>Peace and happiness 🌸</option>
+                <option>Confidence and courage 🔥</option>
+                <option>Growth and adventure 🚀</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>7. What kind of surprise do you like?</label>
+
+            <select id="q7">
+                <option value="">Choose your answer</option>
+                <option>Unexpected gifts 🎁</option>
+                <option>Heartfelt messages 💌</option>
+                <option>Celebrations 🎉</option>
+                <option>Beautiful memories ✨</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>8. Who deserves your first New Year wish?</label>
+
+            <select id="q8">
+                <option value="">Choose your answer</option>
+                <option>Family 👨‍👩‍👧</option>
+                <option>Friends 👫</option>
+                <option>Everyone 🌍</option>
+                <option>Someone special ❤️</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>9. Give your 2027 a title.</label>
+
+            <select id="q9">
+                <option value="">Choose your answer</option>
+                <option>The Year of Success 👑</option>
+                <option>The Year of Dreams 🌟</option>
+                <option>The Year of Growth 🚀</option>
+                <option>The Year of Happiness ❤️</option>
+            </select>
+
+        </div>
+
+
+        <div class="question">
+
+            <label>10. Write a personal message.</label>
+
+            <textarea
+                id="q10"
+                rows="4"
+                maxlength="500"
+                placeholder="Write something special here..."
+            ></textarea>
+
+        </div>
+
+
+        <button onclick="sendAnswers()">
+            Send All 10 Answers to WhatsApp 💚
+        </button>
+
+    </div>
+
+
+    <!-- SURPRISE WHATSAPP -->
+
+    <div class="section">
+
+        <h3>🎀 SEND ME A SURPRISE</h3>
+
+        <p>
+            Have something special to say?
+            Send me a personal New Year surprise!
+        </p>
+
+        <button onclick="sendSurprise()">
+            Send Surprise 💝
+        </button>
+
+    </div>
+
+
+    <!-- QR CODE -->
+
+    <div class="section">
+
+        <h3>📱 SHARE THIS CELEBRATION</h3>
+
+        <p>Scan this QR code to enjoy the New Year experience.</p>
+
+        <div id="qr"></div>
+
+        <p id="qrStatus">
+            Waiting for a public website address.
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        Made with ❤️ | Happy New Year 2027
+    </div>
+
+</div>
+
+
+<script>
+
+// ===================================
+// WHATSAPP SETTINGS
+// ===================================
+
+// Replace with your actual WhatsApp number.
+// Example format: 97798XXXXXXXX
+// Do not include + or spaces.
+
+const myNumber = "9779707163462";
+
+
+// ===================================
+// COUNTDOWN
+// ===================================
+
+function startCelebration() {
+
+    const screen =
+        document.getElementById("countdownScreen");
+
+    const number =
+        document.getElementById("countNumber");
+
+    const button =
+        document.getElementById("startButton");
+
+    button.style.display = "none";
+
+    let count = 10;
+
+    number.innerText = count;
+
+    const timer = setInterval(() => {
+
+        count--;
+
+        if (count > 0) {
+
+            number.innerText = count;
+
+            number.style.animation = "none";
+
+            void number.offsetWidth;
+
+            number.style.animation = "zoom 1s ease-in-out";
+
+        } else {
+
+            clearInterval(timer);
+
+            number.innerText = "🎆 2027 🎆";
+
+            createFirework();
+            createFirework();
+
+            setTimeout(() => {
+                screen.classList.add("hidden");
+            }, 1500);
+
+        }
+
+    }, 1000);
+
+}
+
+
+// ===================================
+// PERSONAL MESSAGE
+// ===================================
+
+function personalMessage() {
+
+    const name =
+        document.getElementById("visitorName").value.trim();
+
+    if (!name) {
+
+        alert("Please enter your name!");
+
+        return;
+
+    }
+
+    const safeName = escapeHTML(name);
+
+    document.getElementById("personalResult").innerHTML =
+
+        "Dear " + safeName + " ❤️<br><br>" +
+
+        "May 2027 fill your life with happiness, " +
+        "success, love and unforgettable memories! " +
+        "Keep smiling and never stop believing in yourself. ✨";
+
+}
+
+function escapeHTML(value) {
+
+    return value.replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+
+// ===================================
+// GIFT BOX
+// ===================================
+
+function openGift() {
+
+    const gift =
+        document.getElementById("gift");
+
+    gift.classList.remove("open");
+
+    void gift.offsetWidth;
+
+    gift.classList.add("open");
+
+    document.getElementById("giftMessage").innerHTML =
+
+        "🎉 SURPRISE! 🎉<br><br>" +
+
+        "You are a wonderful person.<br>" +
+
+        "May every new day bring you new reasons to smile! ❤️<br><br>" +
+
+        "Your best memories are still waiting to be created. ✨";
+
+    createFirework();
+    createFirework();
+
+}
+
+
+// ===================================
+// FIRST TWO QUESTIONS
+// ===================================
+
+let wish = "";
+let mood = "";
+
+function selectWish(value) {
+
+    wish = value;
+
+    document.getElementById("selectedWish").innerText =
+        "Your wish: " + value;
+
+}
+
+function selectMood(value) {
+
+    mood = value;
+
+    document.getElementById("selectedMood").innerText =
+        "Your mood: " + value;
+
+}
+
+
+// ===================================
+// SEND ALL TEN ANSWERS
+// ===================================
+
+function sendAnswers() {
+
+    const name =
+        document.getElementById("visitorName").value.trim()
+        || "A visitor";
+
+    let message =
+
+        "🎆 HAPPY NEW YEAR 2027 🎆\n\n" +
+
+        "Visitor name: " + name + "\n\n" +
+
+        "MY NEW YEAR WISHES\n" +
+
+        "Main wish: " + (wish || "Not selected") + "\n" +
+
+        "My mood: " + (mood || "Not selected") + "\n\n" +
+
+        "MY 10 ANSWERS\n\n";
+
+    for (let i = 1; i <= 9; i++) {
+
+        const answer =
+            document.getElementById("q" + i).value;
+
+        message +=
+
+            "Question " + i + ": " +
+
+            (answer || "Not answered") + "\n\n";
+
+    }
+
+    const personal =
+        document.getElementById("q10").value.trim();
+
+    message +=
+
+        "Question 10 - Personal message:\n" +
+
+        (personal || "No message written.") +
+
+        "\n\nThank you for visiting my New Year website! ❤️";
+
+    openWhatsApp(message);
+
+}
+
+
+// ===================================
+// SURPRISE MESSAGE
+// ===================================
+
+function sendSurprise() {
+
+    const name =
+        document.getElementById("visitorName").value.trim()
+        || "A visitor";
+
+    const message =
+
+        "🎁 NEW YEAR SURPRISE 🎁\n\n" +
+
+        "Hello! I visited your New Year 2027 website.\n\n" +
+
+        "My name is " + name + ".\n\n" +
+
+        "I have a special surprise for you! ❤️";
+
+    openWhatsApp(message);
+
+}
+
+
+// ===================================
+// WHATSAPP FUNCTION
+// ===================================
+
+function openWhatsApp(message) {
+
+    if (myNumber === "97798XXXXXXXX") {
+
+        alert("Please enter your actual WhatsApp number in the code first.");
+
+        return;
+
+    }
+
+    const url =
+
+        "https://wa.me/" +
+
+        myNumber +
+
+        "?text=" +
+
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+}
+
+
+// ===================================
+// BACKGROUND MUSIC
+// ===================================
+
+let audioContext;
+let musicTimer;
+let musicOn = false;
+let noteIndex = 0;
+
+function toggleMusic() {
+
+    if (musicOn) {
+
+        clearInterval(musicTimer);
+
+        audioContext.suspend();
+
+        musicOn = false;
+
+        document.getElementById("musicButton").innerText =
+            "🔊 Turn Music ON";
+
+        return;
+
+    }
+
+    if (!audioContext) {
+
+        const AudioContextClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+
+            alert("Your browser does not support audio.");
+
+            return;
+
+        }
+
+        audioContext = new AudioContextClass();
+
+    }
+
+    audioContext.resume();
+
+    const melody = [
+
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 698.46, 880, 783.99,
+        659.25, 783.99, 1046.50, 783.99
+
+    ];
+
+    function playNote() {
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value =
+            melody[noteIndex % melody.length];
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.06,
+            audioContext.currentTime + 0.05
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.45
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(audioContext.currentTime + 0.5);
+
+        noteIndex++;
+
+    }
+
+    playNote();
+
+    musicTimer = setInterval(playNote, 500);
+
+    musicOn = true;
+
+    document.getElementById("musicButton").innerText =
+        "🔇 Turn Music OFF";
+
+}
+
+
+// ===================================
+// GOLDEN FIREWORKS
+// ===================================
+
+const canvas =
+    document.getElementById("fireworks");
+
+const ctx =
+    canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+function createFirework() {
+
+    const x = Math.random() * canvas.width;
+
+    const y = Math.random() * canvas.height * 0.7;
+
+    const colors = [
+
+        "#ffd700",
+        "#ffb347",
+        "#ffffff",
+        "#ff69b4",
+        "#87cefa"
+
+    ];
+
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 65; i++) {
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const speed =
+            Math.random() * 4 + 1;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 90,
+            maxLife: 90,
+
+            color: color
+
+        });
+
+    }
+
+}
+
+let lastFirework = 0;
+
+function animate(timestamp) {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    if (timestamp - lastFirework > 650) {
+
+        createFirework();
+
+        lastFirework = timestamp;
+
+    }
+
+    for (
+        let i = particles.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const p = particles[i];
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vy += 0.025;
+
+        p.life--;
+
+        ctx.globalAlpha =
+            Math.max(0, p.life / p.maxLife);
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            2.5,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+
+            particles.splice(i, 1);
+
+        }
+
+    }
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+
+}
+
+requestAnimationFrame(animate);
+
+
+// ===================================
+// QR CODE
+// ===================================
+
+function createQR() {
+
+    const qr =
+        document.getElementById("qr");
+
+    const websiteURL =
+        window.location.href;
+
+    if (
+        window.location.protocol === "http:" ||
+        window.location.protocol === "https:"
+    ) {
+
+        new QRCode(qr, {
+
+            text: websiteURL,
+
+            width: 190,
+            height: 190,
+
+            colorDark: "#111111",
+            colorLight: "#ffffff",
+
+            correctLevel: QRCode.CorrectLevel.H
+
+        });
+
+        if (
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+        ) {
+
+            document.getElementById("qrStatus").innerText =
+
+                "⚠️ This is a local address. Publish your website online before sharing the QR code.";
+
+        } else {
+
+            document.getElementById("qrStatus").innerText =
+
+                "✨ Scan this QR code to open the celebration!";
+
+        }
+
+    }
+
+}
+
+createQR();
+
+</script>
+
+</body>
+</html>
